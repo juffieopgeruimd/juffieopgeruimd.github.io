@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Juffie Opgeruimd helpt je met rust en overzicht in huis. Professionele organizer in Haarlem, Heemstede, Bloemendaal en omgeving.">
+  <meta name="theme-color" content="#F0E9DF">
+  <title>Juffie Opgeruimd | Meer rust in huis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream:#F0E9DF;
+      --paper:#FAF7F2;
+      --sand:#C7B8A7;
+      --clay:#B9826C;
+      --taupe:#8E8173;
+      --cacao:#59483F;
+      --ink:#40362F;
+      --line:#DED4C9;
+      --white:#fffdf9;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none}
+    button{font:inherit}
+    .wrap{width:min(1160px,88%);margin:auto}
+    .topbar{background:var(--cacao);color:#f8f1e9;text-align:center;padding:8px 15px;font-size:12px;letter-spacing:.08em}
+    header{background:rgba(250,247,242,.96);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(89,72,63,.12);backdrop-filter:blur(12px)}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .logo{font-family:'Playfair Display',serif;font-size:25px;line-height:1.05;color:var(--cacao)}
+    .logo small{display:block;font:10px 'DM Sans',sans-serif;letter-spacing:.23em;text-transform:uppercase;margin-top:7px;color:var(--taupe)}
+    .navlinks{display:flex;align-items:center;gap:25px;font-size:13px}
+    .navlinks a:hover{color:var(--clay)}
+    .language{border:1px solid var(--line);background:transparent;border-radius:30px;padding:8px 11px;color:var(--cacao);cursor:pointer;font-size:12px}
+    .menu-button{display:none;background:none;border:0;color:var(--cacao);font-size:25px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 23px;border-radius:40px;background:var(--clay);color:white;font-size:13px;font-weight:600;letter-spacing:.02em;transition:.2s}
+    .btn:hover{background:var(--cacao);transform:translateY(-2px)}
+    .btn-light{background:var(--cream);color:var(--cacao)}
+    .btn-light:hover{background:var(--sand);color:var(--cacao)}
+    .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.19em;color:var(--clay);font-weight:700}
+    h1,h2,h3{font-family:'Playfair Display',serif;font-weight:400;color:var(--cacao);line-height:1.16}
+    h1{font-size:clamp(43px,6vw,76px);margin:18px 0 22px;letter-spacing:-.035em}
+    h2{font-size:clamp(34px,4vw,49px);margin:12px 0 20px}
+    h3{font-size:25px;margin:0 0 12px}
+    p{margin:0 0 17px}
+    .hero{padding:62px 0 82px;background:var(--cream);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:65px;align-items:center}
+    .hero-copy{padding:25px 0 25px 3%}
+    .hero-copy p{max-width:470px;font-size:16px;color:#685a50}
+    .hero-buttons{display:flex;gap:12px;flex-wrap:wrap;margin-top:29px}
+    .hero-note{margin-top:27px;font-size:12px;color:var(--taupe);letter-spacing:.04em}
+    .hero-photo{height:530px;position:relative}
+    .hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:48% 48% 8px 8px}
+    .photo-note{position:absolute;bottom:25px;left:-32px;background:var(--white);padding:17px 22px;border-radius:3px 28px 3px 28px;max-width:220px;box-shadow:0 12px 35px #59483f18;font-family:'Playfair Display',serif;font-size:18px;color:var(--cacao)}
+    section{padding:95px 0}
+    .intro{text-align:center;max-width:760px;margin:auto}
+    .intro p{max-width:650px;margin:0 auto;color:#71645a}
+    .intro .eyebrow{margin-bottom:12px}
+    .services{background:var(--paper)}
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:48px}
+    .service{background:var(--white);border-radius:4px 38px 4px 4px;overflow:hidden}
+    .service:nth-child(2n){border-radius:38px 4px 4px 4px}
+    .service img{width:100%;height:205px;object-fit:cover;display:block}
+    .service-content{padding:25px 25px 27px}
+    .service-content p{font-size:14px;color:#75675d;margin:0}
+    .service-number{font-size:11px;color:var(--clay);letter-spacing:.15em;margin-bottom:12px}
+    .about{background:var(--cacao);color:#f5eee5}
+    .about-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+    .portrait{min-height:470px;border:1px solid #bca99a;border-radius:48% 48% 5px 5px;display:flex;align-items:center;justify-content:center;text-align:center;padding:35px;color:#e8d9cb;background:linear-gradient(145deg,#766257,#59483F)}
+    .portrait span{font-family:'Playfair Display',serif;font-size:26px;max-width:230px}
+    .about h2{color:#fff8ef}
+    .about .eyebrow{color:#d8aa94}
+    .about p{color:#e4d8cc}
+    .about .btn{margin-top:13px}
+    .process{background:#E8DED2}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:25px;margin-top:48px}
+    .step{border-top:1px solid #b9a899;padding-top:20px}
+    .step-num{font-family:'Playfair Display',serif;color:var(--clay);font-size:34px}
+    .step h3{font-size:22px;margin:10px 0}
+    .step p{font-size:14px;color:#71645a}
+    .large-project{background:var(--paper)}
+    .large-box{background:var(--cream);padding:55px 7%;border-radius:4px 65px 4px 65px;display:grid;grid-template-columns:1fr .8fr;gap:45px;align-items:center}
+    .large-box p{color:#71645a}
+    .large-aside{border-left:2px solid var(--clay);padding:8px 0 8px 27px;font-family:'Playfair Display',serif;font-size:23px;color:var(--cacao)}
+    .pricing{background:#F7F1E9}
+    .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:45px}
+    .price-card{padding:32px 27px;background:var(--white);border-radius:4px 32px 4px 32px;border:1px solid var(--line)}
+    .price-card:nth-child(2){background:var(--cacao);color:#f5eee5}
+    .price-card:nth-child(2) h3{color:white}
+    .price-card h3{font-size:24px}
+    .price-card p{font-size:14px;color:#75675d}
+    .price-card:nth-child(2) p{color:#e1d5ca}
+    .price-tag{font-size:12px;font-weight:700;color:var(--clay);letter-spacing:.08em;text-transform:uppercase;margin-top:20px}
+    .price-card:nth-child(2) .price-tag{color:#e2b39e}
+    .languages{background:var(--cream)}
+    .language-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:35px}
+    .language-item{padding:24px;background:var(--white);border-radius:3px 25px 3px 25px}
+    .language-item strong{display:block;font-family:'Playfair Display',serif;font-size:23px;color:var(--cacao);margin-bottom:5px}
+    .language-item span{font-size:13px;color:#75675d}
+    .contact{background:var(--cacao);color:#f7eee5;text-align:center}
+    .contact h2{color:#fff8ef}
+    .contact p{color:#e1d5ca;max-width:580px;margin:0 auto 25px}
+    .contact .eyebrow{color:#d8aa94}
+    .contact-note{font-size:12px!important;margin-top:20px!important;color:#c9b9ab!important}
+    footer{background:#40332d;color:#d9cabe;padding:25px 0;font-size:12px}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    .footer-brand{font-family:'Playfair Display',serif;font-size:18px;color:white}
+    @media(max-width:850px){
+      .navlinks{gap:13px;font-size:12px}
+      .hero-grid{gap:30px}
+      .hero-photo{height:440px}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .about-grid{gap:40px}
+      .steps{grid-template-columns:repeat(2,1fr)}
+    }
+    @media(max-width:650px){
+      .wrap{width:89%}
+      .nav{height:70px}
+      .menu-button{display:block}
+      .navlinks{display:none;position:absolute;top:70px;left:0;right:0;background:var(--paper);padding:20px 6%;border-bottom:1px solid var(--line);flex-direction:column;align-items:flex-start}
+      .navlinks.open{display:flex}
+      .hero{padding:35px 0 55px}
+      .hero-grid{grid-template-columns:1fr;gap:32px}
+      .hero-copy{padding:10px 0}
+      .hero-photo{height:370px;margin-left:12px}
+      .photo-note{left:-12px;bottom:15px}
+      section{padding:68px 0}
+      .service-grid,.price-grid,.language-grid{grid-template-columns:1fr}
+      .service img{height:220px}
+      .about-grid{grid-template-columns:1fr;gap:30px}
+      .portrait{min-height:300px}
+      .steps{grid-template-columns:1fr 1fr;gap:20px}
+      .large-box{grid-template-columns:1fr;padding:35px 8%;gap:22px}
+      .large-aside{font-size:20px}
+      .footer-inner{flex-direction:column}
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar" data-i18n="top">Haarlem · Heemstede · Bloemendaal en omgeving</div>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#home">Juffie Opgeruimd<small>ruimte om te leven</small></a>
+      <button class="menu-button" aria-label="Menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+      <nav class="navlinks">
+        <a href="#diensten" data-i18n="nav1">Diensten</a>
+        <a href="#werkwijze" data-i18n="nav2">Werkwijze</a>
+        <a href="#over" data-i18n="nav3">Over mij</a>
+        <a href="#tarieven" data-i18n="nav4">Tarieven</a>
+        <a href="#contact" data-i18n="nav5">Contact</a>
+        <button class="language" onclick="cycleLanguage()" id="languageButton">NL / FR / EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" data-i18n="heroeyebrow">Jouw huis, jouw ritme</div>
+          <h1 data-i18n="heroTitle">Meer rust in huis. Meer ruimte in je hoofd.</h1>
+          <p data-i18n="heroText">Een opgeruimd huis hoeft niet perfect te zijn. Het moet vooral bij jou en je leven passen. Ik help je om overzicht en structuur aan te brengen, praktisch, persoonlijk en zonder oordeel.</p>
+          <div class="hero-buttons">
+            <a class="btn" href="#diensten" data-i18n="heroButton">Ontdek wat ik voor je kan doen</a>
+            <a class="btn btn-light" href="#contact" data-i18n="contactButton">Kennismaken</a>
+          </div>
+          <div class="hero-note" data-i18n="heroNote">Persoonlijke hulp bij opruimen en organiseren aan huis</div>
+        </div>
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85" alt="Warme, lichte woonkamer met natuurlijke materialen">
+          <div class="photo-note" data-i18n="photoNote">Een plek voor alles. En meer rust voor jou.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="diensten">
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow" data-i18n="servicesEyebrow">Waar kan ik je bij helpen?</div>
+          <h2 data-i18n="servicesTitle">Overzicht dat werkt in jouw dagelijks leven</h2>
+          <p data-i18n="servicesIntro">Van één lastige kast tot een compleet huis: samen maken we ruimtes overzichtelijker en makkelijker in gebruik.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=900&q=80" alt="Georganiseerde kledingkast">
+            <div class="service-content"><div class="service-number">01 /</div><h3 data-i18n="s1">Kledingkasten en slaapkamers</h3><p data-i18n="sd1">Een fijne kledingkast waarin je terugvindt wat je zoekt. We brengen structuur aan in kleding, schoenen en accessoires.</p></div>
+          </article>
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80" alt="Keuken met praktische opbergruimte">
+            <div class="service-content"><div class="service-number">02 /</div><h3 data-i18n="s2">Keukens en voorraadkasten</h3><p data-i18n="sd2">Een praktische keuken met logische plekken voor voorraad, kruiden, servies en dagelijkse benodigdheden.</p></div>
+          </article>
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1587654780291-39c9404d746b?auto=format&fit=crop&w=900&q=80" alt="Opgeruimde speel- en kinderkamer">
+            <div class="service-content"><div class="service-number">03 /</div><h3 data-i18n="s3">Kinderkamers en gezinsruimtes</h3><p data-i18n="sd3">Opbergsystemen die passen bij kinderen en het gezinsleven. Zodat opruimen haalbaar en overzichtelijk wordt.</p></div>
+          </article>
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=900&q=80" alt="Rustige, lichte woonruimte">
+            <div class="service-content"><div class="service-number">04 /</div><h3 data-i18n="s4">Verhuizen en inhuizen</h3><p data-i18n="sd4">Met overzicht verhuizen, keuzes maken en je nieuwe huis vanaf het begin praktisch inrichten.</p></div>
+          </article>
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=900&q=80" alt="Warm en georganiseerd interieur">
+            <div class="service-content"><div class="service-number">05 /</div><h3 data-i18n="s5">Het hele huis organiseren</h3><p data-i18n="sd5">Meer overzicht in meerdere ruimtes of je hele woning. We maken samen een haalbaar plan en werken stap voor stap.</p></div>
+          </article>
+          <article class="service">
+            <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=900&q=80" alt="Overzichtelijke opbergplek in huis">
+            <div class="service-content"><div class="service-number">06 /</div><h3 data-i18n="s6">Periodieke onderhoudsbeurten</h3><p data-i18n="sd6">Samen zorgen we dat de structuur blijft werken. Een terugkerend moment om op te frissen en bij te sturen.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="over">
+      <div class="wrap about-grid">
+        <div class="portrait"><span data-i18n="portrait">Hier komt later mijn eigen foto</span></div>
+        <div>
+          <div class="eyebrow" data-i18n="aboutEyebrow">Aangenaam</div>
+          <h2 data-i18n="aboutTitle">Ik ben Chantal.</h2>
+          <p data-i18n="aboutP1">Als gediplomeerd basisschoolleerkracht breng ik al jaren structuur en overzicht aan. Een lokaal vol spullen, kinderen en dagelijkse bedrijvigheid vraagt om geduld, een praktische blik en een duidelijke aanpak.</p>
+          <p data-i18n="aboutP2">Diezelfde kwaliteiten neem ik mee naar jouw huis. Samen kijken we wat anders kan, wat beter werkt en hoe we een systeem creëren dat bij jouw dagelijks leven past.</p>
+          <p data-i18n="aboutP3">Je hoeft je niet te schamen voor de rommel of eerst zelf alles op orde te brengen. We beginnen gewoon waar jij nu bent. Met aandacht, stap voor stap en zonder oordeel.</p>
+          <a class="btn btn-light" href="#contact" data-i18n="aboutButton">Maak kennis met mij</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="werkwijze">
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow" data-i18n="processEyebrow">Rustig en overzichtelijk</div>
+          <h2 data-i18n="processTitle">Zo gaan we te werk</h2>
+          <p data-i18n="processIntro">We beginnen bij jouw wensen en maken samen een plan dat bij jou en je huis past.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><div class="step-num">01</div><h3 data-i18n="step1">Kennismaken</h3><p data-i18n="stepd1">We bespreken waar je tegenaan loopt, wat je graag wilt veranderen en welke hulp bij je past.</p></div>
+          <div class="step"><div class="step-num">02</div><h3 data-i18n="step2">Een plan maken</h3><p data-i18n="stepd2">We bekijken de ruimtes, bepalen de prioriteiten en bespreken de verwachte tijd en kosten.</p></div>
+          <div class="step"><div class="step-num">03</div><h3 data-i18n="step3">Samen aan de slag</h3><p data-i18n="stepd3">We sorteren, kiezen, organiseren en maken praktische plekken voor de spullen die je wilt bewaren.</p></div>
+          <div class="step"><div class="step-num">04</div><h3 data-i18n="step4">Overzicht behouden</h3><p data-i18n="stepd4">Je krijgt een systeem dat bij je past. Indien gewenst plannen we een onderhoudsmoment.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="large-project">
+      <div class="wrap large-box">
+        <div><div class="eyebrow" data-i18n="largeEyebrow">Ook grotere projecten</div><h2 data-i18n="largeTitle">Een compleet huis aanpakken? Dat kan ook.</h2><p data-i18n="largeText">Heb je een complete woning die aandacht nodig heeft, ga je verhuizen of wil je in korte tijd veel overzicht creëren? Ook grotere opdrachten zijn bespreekbaar. We kijken samen naar de omvang van het project, jouw wensen en de beschikbare tijd. Waar nodig kunnen we de werkzaamheden flexibel organiseren, zodat we binnen de afgesproken periode zoveel mogelijk resultaat bereiken. Je ontvangt vooraf een duidelijk plan en een voorstel op maat.</p></div>
+        <div class="large-aside" data-i18n="largeQuote">Een haalbaar plan, duidelijke afspraken en stap voor stap meer ruimte.</div>
+      </div>
+    </section>
+
+    <section class="pricing" id="tarieven">
+      <div class="wrap">
+        <div class="intro">
+          <div class="eyebrow" data-i18n="priceEyebrow">Helder en passend</div>
+          <h2 data-i18n="priceTitle">Welke vorm past bij jouw vraag?</h2>
+          <p data-i18n="priceIntro">Niet iedere opruimvraag is hetzelfde. Daarom zijn er verschillende mogelijkheden. De prijs bespreken we vooraf, passend bij de opdracht.</p>
+        </div>
+        <div class="price-grid">
+          <article class="price-card"><h3 data-i18n="price1">Werken op uurbasis</h3><p data-i18n="priced1">Fijn voor een kleinere klus of één ruimte. We spreken vooraf af wat we aanpakken en hoeveel tijd we ongeveer nodig hebben.</p><div class="price-tag" data-i18n="priceTag1">Tarief in overleg</div></article>
+          <article class="price-card"><h3 data-i18n="price2">Pakketten en trajecten</h3><p data-i18n="priced2">Voor meerdere ruimtes of een grotere opruimvraag. We werken met een plan, duidelijke doelen en afgesproken sessies.</p><div class="price-tag" data-i18n="priceTag2">Pakketprijs op aanvraag</div></article>
+          <article class="price-card"><h3 data-i18n="price3">Offerte op maat</h3><p data-i18n="priced3">Voor een complete woning, een verhuizing of een bijzondere situatie. Je ontvangt een persoonlijk voorstel met heldere afspraken.</p><div class="price-tag" data-i18n="priceTag3">Vrijblijvende offerte</div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="languages">
+      <div class="wrap">
+        <div class="intro"><div class="eyebrow" data-i18n="langEyebrow">Welkom in jouw taal</div><h2 data-i18n="langTitle">Persoonlijk contact, ook in het Frans en Engels</h2><p data-i18n="langIntro">Ik spreek vloeiend Nederlands, Frans en Engels. Je kunt dus gerust contact opnemen in de taal die voor jou prettig voelt.</p></div>
+        <div class="language-grid">
+          <div class="language-item"><strong>Nederlands</strong><span>Persoonlijke begeleiding in het Nederlands</span></div>
+          <div class="language-item"><strong>Français</strong><span>Accompagnement personnel en français</span></div>
+          <div class="language-item"><strong>English</strong><span>Personal support in English</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="contactEyebrow">Zullen we kennismaken?</div>
+        <h2 data-i18n="contactTitle">Een eerste stap naar meer rust?</h2>
+        <p data-i18n="contactText">Vertel me waar je graag meer overzicht wilt. We bespreken rustig wat je nodig hebt en wat een passende eerste stap kan zijn.</p>
+        <a class="btn btn-light" href="mailto:">Neem contact op</a>
+        <p class="contact-note" data-i18n="contactNote">Contactgegevens worden binnenkort toegevoegd.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <div class="footer-brand">Juffie Opgeruimd</div>
+      <div data-i18n="footerArea">Haarlem · Heemstede · Bloemendaal en omgeving</div>
+      <div>© <span id="year"></span> Juffie Opgeruimd</div>
+    </div>
+  </footer>
+
+<script>
+const translations = {
+nl: {
+top:"Haarlem · Heemstede · Bloemendaal en omgeving",nav1:"Diensten",nav2:"Werkwijze",nav3:"Over mij",nav4:"Tarieven",nav5:"Contact",
+heroeyebrow:"Jouw huis, jouw ritme",heroTitle:"Meer rust in huis. Meer ruimte in je hoofd.",heroText:"Een opgeruimd huis hoeft niet perfect te zijn. Het moet vooral bij jou en je leven passen. Ik help je om overzicht en structuur aan te brengen, praktisch, persoonlijk en zonder oordeel.",heroButton:"Ontdek wat ik voor je kan doen",contactButton:"Kennismaken",heroNote:"Persoonlijke hulp bij opruimen en organiseren aan huis",photoNote:"Een plek voor alles. En meer rust voor jou.",
+servicesEyebrow:"Waar kan ik je bij helpen?",servicesTitle:"Overzicht dat werkt in jouw dagelijks leven",servicesIntro:"Van één lastige kast tot een compleet huis: samen maken we ruimtes overzichtelijker en makkelijker in gebruik.",
+s1:"Kledingkasten en slaapkamers",sd1:"Een fijne kledingkast waarin je terugvindt wat je zoekt. We brengen structuur aan in kleding, schoenen en accessoires.",s2:"Keukens en voorraadkasten",sd2:"Een praktische keuken met logische plekken voor voorraad, kruiden, servies en dagelijkse benodigdheden.",s3:"Kinderkamers en gezinsruimtes",sd3:"Opbergsystemen die passen bij kinderen en het gezinsleven. Zodat opruimen haalbaar en overzichtelijk wordt.",s4:"Verhuizen en inhuizen",sd4:"Met overzicht verhuizen, keuzes maken en je nieuwe huis vanaf het begin praktisch inrichten.",s5:"Het hele huis organiseren",sd5:"Meer overzicht in meerdere ruimtes of je hele woning. We maken samen een haalbaar plan en werken stap voor stap.",s6:"Periodieke onderhoudsbeurten",sd6:"Samen zorgen we dat de structuur blijft werken. Een terugkerend moment om op te frissen en bij te sturen.",
+portrait:"Hier komt later mijn eigen foto",aboutEyebrow:"Aangenaam",aboutTitle:"Ik ben Chantal.",aboutP1:"Als gediplomeerd basisschoolleerkracht breng ik al jaren structuur en overzicht aan. Een lokaal vol spullen, kinderen en dagelijkse bedrijvigheid vraagt om geduld, een praktische blik en een duidelijke aanpak.",aboutP2:"Diezelfde kwaliteiten neem ik mee naar jouw huis. Samen kijken we wat anders kan, wat beter werkt en hoe we een systeem creëren dat bij jouw dagelijks leven past.",aboutP3:"Je hoeft je niet te schamen voor de rommel of eerst zelf alles op orde te brengen. We beginnen gewoon waar jij nu bent. Met aandacht, stap voor stap en zonder oordeel.",aboutButton:"Maak kennis met mij",
+processEyebrow:"Rustig en overzichtelijk",processTitle:"Zo gaan we te werk",processIntro:"We beginnen bij jouw wensen en maken samen een plan dat bij jou en je huis past.",step1:"Kennismaken",stepd1:"We bespreken waar je tegenaan loopt, wat je graag wilt veranderen en welke hulp bij je past.",step2:"Een plan maken",stepd2:"We bekijken de ruimtes, bepalen de prioriteiten en bespreken de verwachte tijd en kosten.",step3:"Samen aan de slag",stepd3:"We sorteren, kiezen, organiseren en maken praktische plekken voor de spullen die je wilt bewaren.",step4:"Overzicht behouden",stepd4:"Je krijgt een systeem dat bij je past. Indien gewenst plannen we een onderhoudsmoment.",
+largeEyebrow:"Ook grotere projecten",largeTitle:"Een compleet huis aanpakken? Dat kan ook.",largeText:"Heb je een complete woning die aandacht nodig heeft, ga je verhuizen of wil je in korte tijd veel overzicht creëren? Ook grotere opdrachten zijn bespreekbaar. We kijken samen naar de omvang van het project, jouw wensen en de beschikbare tijd. Waar nodig kunnen we de werkzaamheden flexibel organiseren, zodat we binnen de afgesproken periode zoveel mogelijk resultaat bereiken. Je ontvangt vooraf een duidelijk plan en een voorstel op maat.",largeQuote:"Een haalbaar plan, duidelijke afspraken en stap voor stap meer ruimte.",
+priceEyebrow:"Helder en passend",priceTitle:"Welke vorm past bij jouw vraag?",priceIntro:"Niet iedere opruimvraag is hetzelfde. Daarom zijn er verschillende mogelijkheden. De prijs bespreken we vooraf, passend bij de opdracht.",price1:"Werken op uurbasis",priced1:"Fijn voor een kleinere klus of één ruimte. We spreken vooraf af wat we aanpakken en hoeveel tijd we ongeveer nodig hebben.",priceTag1:"Tarief in overleg",price2:"Pakketten en trajecten",priced2:"Voor meerdere ruimtes of een grotere opruimvraag. We werken met een plan, duidelijke doelen en afgesproken sessies.",priceTag2:"Pakketprijs op aanvraag",price3:"Offerte op maat",priced3:"Voor een complete woning, een verhuizing of een bijzondere situatie. Je ontvangt een persoonlijk voorstel met heldere afspraken.",priceTag3:"Vrijblijvende offerte",
+langEyebrow:"Welkom in jouw taal",langTitle:"Persoonlijk contact, ook in het Frans en Engels",langIntro:"Ik spreek vloeiend Nederlands, Frans en Engels. Je kunt dus gerust contact opnemen in de taal die voor jou prettig voelt.",contactEyebrow:"Zullen we kennismaken?",contactTitle:"Een eerste stap naar meer rust?",contactText:"Vertel me waar je graag meer overzicht wilt. We bespreken rustig wat je nodig hebt en wat een passende eerste stap kan zijn.",contactNote:"Contactgegevens worden binnenkort toegevoegd.",footerArea:"Haarlem · Heemstede · Bloemendaal en omgeving"
+},
+fr: {
+top:"Haarlem · Heemstede · Bloemendaal et environs",nav1:"Services",nav2:"Ma méthode",nav3:"À propos",nav4:"Tarifs",nav5:"Contact",
+heroeyebrow:"Votre maison, votre rythme",heroTitle:"Plus de sérénité chez vous. Plus d’espace dans votre esprit.",heroText:"Une maison organisée n’a pas besoin d’être parfaite. Elle doit avant tout vous correspondre. Je vous aide à créer de l’ordre et des solutions pratiques, avec attention et sans jugement.",heroButton:"Découvrez mes services",contactButton:"Faire connaissance",heroNote:"Un accompagnement personnalisé à domicile",photoNote:"Une place pour chaque chose. Plus de sérénité pour vous.",
+servicesEyebrow:"Comment puis-je vous aider ?",servicesTitle:"Un intérieur organisé pour votre quotidien",servicesIntro:"D’un placard difficile à organiser à toute une maison : ensemble, nous rendons vos espaces plus pratiques et plus agréables.",
+s1:"Dressing et chambres",sd1:"Un dressing agréable où vous retrouvez facilement vos affaires. Nous organisons vêtements, chaussures et accessoires.",s2:"Cuisine et réserves",sd2:"Une cuisine pratique avec des espaces bien pensés pour les provisions, les épices et la vaisselle.",s3:"Chambres d’enfants et espaces familiaux",sd3:"Des rangements adaptés aux enfants et à la vie de famille, pour faciliter le rangement au quotidien.",s4:"Déménagement et installation",sd4:"Préparer votre déménagement, faire des choix et organiser votre nouveau logement dès le départ.",s5:"Organisation de toute la maison",sd5:"Plus d’ordre dans plusieurs pièces ou dans toute votre maison. Nous avançons ensemble, étape par étape.",s6:"Séances d’entretien régulières",sd6:"Nous veillons ensemble à ce que votre organisation reste efficace, avec des rendez-vous réguliers si vous le souhaitez.",
+portrait:"Ma propre photo sera ajoutée ici",aboutEyebrow:"Enchantée",aboutTitle:"Je m’appelle Chantal.",aboutP1:"En tant qu’institutrice diplômée, je crée depuis des années de la structure et de l’ordre. Une classe pleine d’enfants et d’activités demande de la patience, un regard pratique et une approche claire.",aboutP2:"J’apporte ces mêmes qualités chez vous. Ensemble, nous cherchons ce qui peut changer et créons une organisation adaptée à votre quotidien.",aboutP3:"Vous n’avez pas à avoir honte du désordre ni à tout ranger avant mon arrivée. Nous commençons simplement là où vous en êtes, avec attention et sans jugement.",aboutButton:"Faire connaissance",
+processEyebrow:"Simple et serein",processTitle:"Comment travaillons-nous ?",processIntro:"Nous commençons par vos souhaits et élaborons ensemble un plan adapté à votre maison.",step1:"Faire connaissance",stepd1:"Nous parlons de vos difficultés, de vos souhaits et de l’aide qui vous conviendrait.",step2:"Établir un plan",stepd2:"Nous examinons les espaces, définissons les priorités et discutons du temps et du budget prévus.",step3:"Passer à l’action",stepd3:"Nous trions, choisissons et organisons vos affaires avec des solutions pratiques.",step4:"Garder le cap",stepd4:"Vous bénéficiez d’un système adapté à vos habitudes. Un suivi est possible si vous le souhaitez.",
+largeEyebrow:"Les grands projets aussi",largeTitle:"Organiser toute une maison ? C’est possible.",largeText:"Votre logement entier a besoin d’attention, vous déménagez ou souhaitez retrouver rapidement de l’ordre ? Les projets plus importants sont également possibles. Nous examinons ensemble l’ampleur du projet, vos souhaits et le temps disponible. Si nécessaire, nous organisons le travail de manière flexible afin d’obtenir le meilleur résultat dans le délai convenu. Vous recevez à l’avance un plan clair et une proposition personnalisée.",largeQuote:"Un plan réaliste, des accords clairs et plus d’espace, étape par étape.",
+priceEyebrow:"Clair et adapté",priceTitle:"Quelle formule vous convient ?",priceIntro:"Chaque situation est différente. Plusieurs possibilités sont proposées. Le tarif est discuté à l’avance en fonction de votre projet.",price1:"Tarif horaire",priced1:"Idéal pour une petite mission ou une pièce. Nous convenons à l’avance du travail et du temps nécessaire.",priceTag1:"Tarif sur demande",price2:"Forfaits et accompagnement",priced2:"Pour plusieurs pièces ou un projet plus important, avec un plan, des objectifs et des séances convenues.",priceTag2:"Prix du forfait sur demande",price3:"Devis personnalisé",priced3:"Pour une maison entière, un déménagement ou une situation particulière. Vous recevez une proposition personnelle et claire.",priceTag3:"Devis sans engagement",
+langEyebrow:"Bienvenue dans votre langue",langTitle:"Un contact personnel, aussi en français et en anglais",langIntro:"Je parle couramment néerlandais, français et anglais. Vous pouvez me contacter dans la langue qui vous convient.",contactEyebrow:"Faisons connaissance",contactTitle:"Un premier pas vers plus de sérénité ?",contactText:"Expliquez-moi où vous aimeriez retrouver de l’ordre. Nous discuterons tranquillement de vos besoins et d’une première étape adaptée.",contactNote:"Les coordonnées seront ajoutées prochainement.",footerArea:"Haarlem · Heemstede · Bloemendaal et environs"
+},
+en: {
+top:"Haarlem · Heemstede · Bloemendaal and surrounding areas",nav1:"Services",nav2:"How it works",nav3:"About me",nav4:"Pricing",nav5:"Contact",
+heroeyebrow:"Your home, your rhythm",heroTitle:"More calm at home. More space in your mind.",heroText:"An organised home does not have to be perfect. It simply needs to work for you and your life. I help you create practical order and structure, with care and without judgement.",heroButton:"Discover how I can help",contactButton:"Get in touch",heroNote:"Personal home organising support",photoNote:"A place for everything. More calm for you.",
+servicesEyebrow:"How can I help?",servicesTitle:"Organisation that works for everyday life",servicesIntro:"From one difficult cupboard to an entire home: together, we make your spaces clearer and easier to use.",
+s1:"Wardrobes and bedrooms",sd1:"A wardrobe where you can easily find what you need. We organise clothes, shoes and accessories.",s2:"Kitchens and pantries",sd2:"A practical kitchen with logical places for food, spices, tableware and everyday essentials.",s3:"Children’s rooms and family spaces",sd3:"Storage solutions that work for children and family life, making tidying easier and more manageable.",s4:"Moving and settling in",sd4:"Plan your move, make decisions and organise your new home in a practical way from the start.",s5:"Organising the whole home",sd5:"Create more order in several rooms or throughout your home. We make a realistic plan and work step by step.",s6:"Regular maintenance sessions",sd6:"Together, we keep your organising system working, with regular refresh sessions if you wish.",
+portrait:"My own photo will be added here",aboutEyebrow:"A little introduction",aboutTitle:"I’m Chantal.",aboutP1:"As a qualified primary school teacher, I have spent years creating structure and order. A classroom full of children and activity calls for patience, a practical eye and a clear approach.",aboutP2:"I bring those same qualities into your home. Together, we look at what could work better and create a system that suits your everyday life.",aboutP3:"There is no need to feel embarrassed about the mess or to tidy up before I arrive. We simply start where you are, with care and without judgement.",aboutButton:"Get to know me",
+processEyebrow:"Calm and clear",processTitle:"How we work together",processIntro:"We start with your wishes and create a plan that works for you and your home.",step1:"First meeting",stepd1:"We discuss what feels difficult, what you would like to change and what kind of support would help.",step2:"Make a plan",stepd2:"We look at the spaces, set priorities and discuss the estimated time and costs.",step3:"Get organised",stepd3:"We sort, choose and organise, creating practical places for the things you want to keep.",step4:"Keep it working",stepd4:"You get a system that suits you. Maintenance sessions can be arranged if you wish.",
+largeEyebrow:"Larger projects welcome",largeTitle:"Organising an entire home? We can do that too.",largeText:"Does your entire home need attention, are you moving, or would you like to create a lot more order in a short time? Larger projects can be discussed too. Together, we look at the scope, your wishes and the time available. Where needed, the work can be organised flexibly to achieve as much as possible within the agreed timeframe. You will receive a clear plan and a tailored proposal in advance.",largeQuote:"A realistic plan, clear agreements and more space, step by step.",
+priceEyebrow:"Clear and suitable",priceTitle:"Which option works for you?",priceIntro:"Every organising project is different. That is why there are several options. We discuss the price in advance to suit your project.",price1:"Hourly rate",priced1:"Ideal for a smaller task or one room. We agree in advance on the work and estimated time.",priceTag1:"Rate on request",price2:"Packages and programmes",priced2:"For several rooms or a larger project, with a plan, clear goals and agreed sessions.",priceTag2:"Package price on request",price3:"Tailored quotation",priced3:"For an entire home, a move or a specific situation. You receive a personal proposal with clear agreements.",priceTag3:"No-obligation quote",
+langEyebrow:"Welcome in your language",langTitle:"Personal support in French and English too",langIntro:"I speak fluent Dutch, French and English. Feel free to contact me in whichever language you prefer.",contactEyebrow:"Shall we meet?",contactTitle:"Ready for a first step towards more calm?",contactText:"Tell me where you would like more order. We can discuss what you need and what a suitable first step might be.",contactNote:"Contact details will be added soon.",footerArea:"Haarlem · Heemstede · Bloemendaal and surrounding areas"
+}
+};
+let currentLanguage="nl";
+function setLanguage(lang){
+ currentLanguage=lang;
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-i18n]").forEach(el=>{
+  const key=el.getAttribute("data-i18n");
+  if(translations[lang][key]) el.textContent=translations[lang][key];
+ });
+ document.getElementById("languageButton").textContent=lang.toUpperCase()+" / NL / FR / EN";
+}
+function cycleLanguage(){
+ const order=["nl","fr","en"];
+ setLanguage(order[(order.indexOf(currentLanguage)+1)%order.length]);
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
