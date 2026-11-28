@@ -263,7 +263,7 @@
         <a href="#over" data-i18n="nav3">Over mij</a>
         <a href="#tarieven" data-i18n="nav4">Tarieven</a>
         <a href="#contact" data-i18n="nav5">Contact</a>
-        <button class="language" type="button" onclick="cycleLanguage()" id="languageButton" aria-label="Wissel van taal">NL / FR / EN</button>
+        <button class="language" type="button" onclick="cycleLanguage()" id="languageButton" aria-label="Wissel van taal">🇳🇱 NL · 🇫🇷 FR · 🇬🇧 EN</button>
       </nav>
     </div>
   </header>
@@ -461,9 +461,9 @@
       <div class="wrap">
         <div class="intro"><div class="eyebrow" data-i18n="langEyebrow">Welkom in jouw taal</div><h2 data-i18n="langTitle">Persoonlijk contact, ook in het Frans en Engels</h2><p data-i18n="langIntro">Ik spreek vloeiend Nederlands, Frans en Engels. Je kunt dus gerust contact opnemen in de taal die voor jou prettig voelt.</p></div>
         <div class="language-grid">
-          <div class="language-item"><strong>Nederlands</strong><span>Persoonlijke begeleiding in het Nederlands</span></div>
-          <div class="language-item"><strong>Français</strong><span>Accompagnement personnel en français</span></div>
-          <div class="language-item"><strong>English</strong><span>Personal support in English</span></div>
+          <div class="language-item"><strong>🇳🇱 Nederlands</strong><span>Persoonlijke begeleiding in het Nederlands</span></div>
+          <div class="language-item"><strong>🇫🇷 Français</strong><span>Accompagnement personnel en français</span></div>
+          <div class="language-item"><strong>🇬🇧 English</strong><span>Personal support in English</span></div>
         </div>
       </div>
     </section>
@@ -621,7 +621,7 @@ function setLanguage(lang){
   const key=el.getAttribute("data-i18n");
   if(translations[lang][key]) el.textContent=translations[lang][key];
  });
- document.getElementById("languageButton").textContent="Taal: "+lang.toUpperCase();
+ document.getElementById("languageButton").textContent="🇳🇱 NL · 🇫🇷 FR · 🇬🇧 EN";
  if(document.getElementById("rustTestContent"))rustTestRender();
 }
 function toggleMenu(){
